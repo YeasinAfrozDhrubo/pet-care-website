@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Care | Care Guide</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         SITE HEADER & NAVIGATION BAR
+         ========================================== -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="index.html" class="site-logo">
+                <img src="images/FurNest_Logo.png" alt="FurNest Pet Care Logo">
+                <span>Pet Care</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main Navigation">
+                <ul>
+                    <li><a href="index.html">🏠 Home</a></li>
+                    <li><a href="care-guide.html" class="active">📖 Care Guide</a></li>
+                    <li><a href="adoption.html">🐶 Adopt a Pet</a></li>
+                    <li>
+                        <a href="shop.html">
+                            🛍️ Pet Shop
+                            <span class="nav-bag-count" id="navBagCount" aria-label="Items in shopping bag">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         PAGE BANNER WITH QUICK JUMP BUTTONS
+         ========================================== -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">Easy Daily Advice</span>
+            <h1>Pet Care Library</h1>
+            <p>
+                Every pet has different needs. Pick an animal below to learn how to feed, clean, and care for them safely.
+            </p>
+            <div class="filter-bar" style="margin-bottom: 0;">
+                <a href="#dog-guide" class="filter-btn">🐶 Dogs</a>
+                <a href="#cat-guide" class="filter-btn">🐱 Cats</a>
+                <a href="#bird-guide" class="filter-btn">🐦 Birds</a>
+                <a href="#fish-guide" class="filter-btn">🐟 Fish</a>
+                <a href="#food-safety" class="filter-btn">🍎 Food Safety</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         MAIN CARE GUIDES
+         ========================================== -->
+    <main class="main-content container">
+
+        <!-- INTERACTIVE DAILY PET CARE CHECKLIST -->
+        <section class="checklist-box" aria-labelledby="checklistTitle">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <h2 id="checklistTitle" style="margin-bottom: 4px;">✅ My Daily Pet Checklist</h2>
+                    <p id="checklistStatus" style="margin: 0; color: var(--text-muted);">
+                        Tick each task as you finish caring for your pet today! (0 of 4 done)
+                    </p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetDailyChecklist()">
+                    Reset Today's Tasks
+                </button>
+            </div>
+
+            <!-- Visual Progress Bar -->
+            <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="checklistProgress"></div>
+            </div>
+
+            <!-- 4 Tickable Tasks (saved automatically in your browser) -->
+            <div class="checklist-grid" id="dailyChecklist">
+                <label class="check-item">
+                    <input type="checkbox" data-task="food">
+                    <span>🍲 Morning &amp; evening meals</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" data-task="water">
+                    <span>💧 Fresh, clean drinking water</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" data-task="play">
+                    <span>🎾 Playtime or daily walk</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" data-task="clean">
+                    <span>🧹 Clean bed, box, cage, or bowl</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- 1. DOG CARE -->
+        <article class="card" id="dog-guide" style="margin-bottom: 36px;">
+            <div class="guide-card-head">
+                <img src="images/goldenretriver.png" alt="Golden Retriever dog" class="guide-avatar">
+                <div>
+                    <h2 style="margin-bottom: 6px;">🐶 Dog Care, Step by Step</h2>
+                    <span class="card-tag" style="margin-bottom: 0;">Loyal, Playful &amp; Active</span>
+                </div>
+            </div>
+
+            <p>
+                Dogs love being with their family. Daily walks, healthy meals, and kind training keep them happy and well-behaved.
+            </p>
+
+            <div class="grid-2" style="margin-top: 8px;">
+                <div>
+                    <h3>🍽️ Feeding &amp; Hydration</h3>
+                    <ul class="bullet-list">
+                        <li>Adult dogs eat <strong>2 meals a day</strong> (morning and evening).</li>
+                        <li>Choose dog food made for your dog's age and size.</li>
+                        <li>Keep a clean bowl of fresh water out all day for <strong>hydration</strong> (staying full of water).</li>
+                        <li>Keep treats small — too many treats cause weight gain.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>🎾 Exercise &amp; Grooming</h3>
+                    <ul class="bullet-list">
+                        <li>Walk your dog for <strong>30 to 60 minutes</strong> every day.</li>
+                        <li>Brush their fur weekly to remove loose hair and tangles.</li>
+                        <li>Give baths with dog shampoo (human soap dries their skin).</li>
+                        <li>Practice basic cues like <em>sit</em>, <em>stay</em>, and <em>come</em> using praise.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="health-note">
+                <strong>🩺 Vet Tip:</strong> Dogs need yearly check-ups and <strong>vaccinations</strong> (shots that protect pets from serious diseases).
+            </div>
+        </article>
+
+        <!-- 2. CAT CARE -->
+        <article class="card" id="cat-guide" style="margin-bottom: 36px;">
+            <div class="guide-card-head">
+                <img src="images/britishshorthair.png" alt="British Shorthair cat" class="guide-avatar">
+                <div>
+                    <h2 style="margin-bottom: 6px;">🐱 Cat Care, Step by Step</h2>
+                    <span class="card-tag" style="margin-bottom: 0;">Gentle, Curious &amp; Clean</span>
+                </div>
+            </div>
+
+            <p>
+                Cats are quiet, playful friends who love sunny window spots. They groom themselves every day, so they like clean spaces.
+            </p>
+
+            <div class="grid-2" style="margin-top: 8px;">
+                <div>
+                    <h3>🍽️ Feeding &amp; Water</h3>
+                    <ul class="bullet-list">
+                        <li>Cats need protein-rich cat food made from meat or fish.</li>
+                        <li>Serve 2 to 3 small meals per day.</li>
+                        <li>Do not give cow's milk — most cats cannot digest it well.</li>
+                        <li>Place water away from the litter box so it stays fresh.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>🧶 Play &amp; Litter Box</h3>
+                    <ul class="bullet-list">
+                        <li>Scoop the litter box once a day so it never smells bad.</li>
+                        <li>Play for 15 minutes daily using feather wands or soft balls.</li>
+                        <li>Give them a scratching post to protect your sofa!</li>
+                        <li>Brush long-haired cats gently a few times a week.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="health-note">
+                <strong>🩺 Vet Tip:</strong> If your cat stops eating for a day or hides quietly in dark corners, ask an adult to call a vet.
+            </div>
+        </article>
+
+        <!-- 3. BIRD CARE -->
+        <article class="card" id="bird-guide" style="margin-bottom: 36px;">
+            <div class="guide-card-head">
+                <img src="images/budgie.png" alt="Colorful Budgie bird" class="guide-avatar">
+                <div>
+                    <h2 style="margin-bottom: 6px;">🐦 Bird Care, Step by Step</h2>
+                    <span class="card-tag" style="margin-bottom: 0;">Smart, Cheerful &amp; Musical</span>
+                </div>
+            </div>
+
+            <p>
+                Pet birds like budgies and cockatoos are clever and social. They need room to flap their wings and safe toys to chew.
+            </p>
+
+            <div class="grid-2" style="margin-top: 8px;">
+                <div>
+                    <h3>🥗 Feeding &amp; Fresh Water</h3>
+                    <ul class="bullet-list">
+                        <li>Give a mix of bird pellets, seeds, and fresh chopped veggies.</li>
+                        <li>Safe treats: carrots, leafy greens, and apple slices (no seeds).</li>
+                        <li>Change drinking and bath water every single morning.</li>
+                        <li>Remove leftover fresh fruit before it spoils.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>🏡 Cage &amp; Comfort</h3>
+                    <ul class="bullet-list">
+                        <li>Pick a roomy cage so your bird can stretch both wings wide.</li>
+                        <li>Use natural wooden perches of different widths for healthy feet.</li>
+                        <li>Hang bells and safe wooden toys so they do not get bored.</li>
+                        <li>Keep cages away from kitchen smoke, fans, and cold drafts.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="health-note">
+                <strong>🩺 Vet Tip:</strong> Birds hide sickness well. If a bird sits puffed up at the bottom of the cage, see an avian (bird) vet quickly.
+            </div>
+        </article>
+
+        <!-- 4. FISH CARE -->
+        <article class="card" id="fish-guide" style="margin-bottom: 36px;">
+            <div class="guide-card-head">
+                <img src="images/goldfish1.png" alt="Bright orange Goldfish" class="guide-avatar">
+                <div>
+                    <h2 style="margin-bottom: 6px;">🐟 Fish Care, Step by Step</h2>
+                    <span class="card-tag" style="margin-bottom: 0;">Peaceful &amp; Colourful</span>
+                </div>
+            </div>
+
+            <p>
+                Watching fish glide through clear water is relaxing. Clean water and tiny meal portions are the keys to healthy fish.
+            </p>
+
+            <div class="grid-2" style="margin-top: 8px;">
+                <div>
+                    <h3>🐠 Smart Feeding Rules</h3>
+                    <ul class="bullet-list">
+                        <li>Drop in a tiny pinch of fish flakes once or twice a day.</li>
+                        <li>Feed only what your fish finish in <strong>2 minutes</strong>.</li>
+                        <li>Never overfeed! Leftover food sinks and makes the water dirty.</li>
+                        <li>Store fish food in a cool, dry place with the lid closed tight.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>🌊 Tank &amp; Water Care</h3>
+                    <ul class="bullet-list">
+                        <li>Run a water <strong>filter</strong> (a machine that cleans tank water) 24/7.</li>
+                        <li>Swap out 25% of the water every 1 to 2 weeks.</li>
+                        <li>Always add water conditioner to tap water before pouring it in.</li>
+                        <li>Keep tanks out of direct sunlight so green algae stays away.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="health-note">
+                <strong>🩺 Vet Tip:</strong> If fish gasp near the water top or swim sideways, check the filter and gently change part of the water.
+            </div>
+        </article>
+
+        <!-- SAFE VS UNSAFE FOODS SECTION -->
+        <section class="section" id="food-safety" style="padding-top: 8px;">
+            <div class="section-header">
+                <h2>🍎 Safe vs. Unsafe Human Foods</h2>
+                <p>Sharing human food can be dangerous! Check this quick guide before offering any treat.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="food-card food-safe">
+                    <h3 style="color: var(--success-text);">✅ Usually Safe Snacks (In Small Bits)</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Plain cooked chicken or fish</strong> (no bones or spices) for dogs &amp; cats</li>
+                        <li><strong>Crisp carrot sticks &amp; apple slices</strong> (remove apple seeds first) for dogs &amp; birds</li>
+                        <li><strong>Blueberries &amp; plain pumpkin</strong> in tiny amounts for dogs</li>
+                    </ul>
+                </div>
+
+                <div class="food-card food-danger">
+                    <h3 style="color: var(--danger-text);">❌ NEVER Feed These Foods!</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Chocolate &amp; Caffeine</strong> — toxic to dogs, cats, and birds</li>
+                        <li><strong>Grapes, Raisins, Onions &amp; Garlic</strong> — can cause kidney or blood harm</li>
+                        <li><strong>Avocado</strong> — dangerous for birds; <strong>Cow Milk</strong> — upsets cat tummies</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- EMERGENCY HELP BOX -->
+        <section class="section" style="padding-top: 8px;">
+            <div class="card" style="border-left: 7px solid #C0392B; background-color: var(--danger-bg);">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <span style="font-size: 2.3rem;" aria-hidden="true">🚨</span>
+                    <div>
+                        <h2 style="color: var(--danger-text); margin-bottom: 4px;">What To Do In An Emergency?</h2>
+                        <p style="margin: 0; color: #5D1B14;">
+                            If a pet gets hurt, swallows something harmful, or has trouble breathing:
+                        </p>
+                    </div>
+                </div>
+                <ul class="bullet-list" style="margin-top: 16px;">
+                    <li>Stay calm and tell a parent, teacher, or adult immediately.</li>
+                    <li>Never give human medicine — it can be unsafe for animals.</li>
+                    <li>Call the nearest 24-hour veterinary clinic right away.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top">↑ Top</button>
+
+    <!-- ==========================================
+         SITE FOOTER
+         ========================================== -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-logo">🐾 Pet Care for Beginners</div>
+            <p>Simple and loving care for every companion animal.</p>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="care-guide.html">Care Guide</a>
+                <a href="adoption.html">Adopt a Pet</a>
+                <a href="shop.html">Pet Shop</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
