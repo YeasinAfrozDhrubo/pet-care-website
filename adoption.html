@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Care | Adopt a Pet</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         SITE HEADER & NAVIGATION BAR
+         ========================================== -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="index.html" class="site-logo">
+                <img src="images/FurNest_Logo.png" alt="FurNest Pet Care Logo">
+                <span>Pet Care</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main Navigation">
+                <ul>
+                    <li><a href="index.html">🏠 Home</a></li>
+                    <li><a href="care-guide.html">📖 Care Guide</a></li>
+                    <li><a href="adoption.html" class="active">🐶 Adopt a Pet</a></li>
+                    <li>
+                        <a href="shop.html">
+                            🛍️ Pet Shop
+                            <span class="nav-bag-count" id="navBagCount" aria-label="Items in shopping bag">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         PAGE BANNER
+         ========================================== -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">Find A Best Friend</span>
+            <h1>Adopt a Loving Pet</h1>
+            <p>
+                Every animal here has been checked by our animal doctors and is ready for a caring forever family.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         MAIN CONTENT: FILTER, SEARCH & PET GRID
+         ========================================== -->
+    <main class="main-content container">
+
+        <!-- SEARCH & FILTER CONTROLS -->
+        <div class="controls-row">
+            <div class="search-wrap">
+                <label for="petSearchInput" style="position:absolute;left:-9999px;">Search pets by name or personality</label>
+                <input
+                    type="search"
+                    id="petSearchInput"
+                    class="form-control"
+                    placeholder="🔍 Search pets (e.g. Mochi, playful, calm)..."
+                    oninput="applyAdoptionFilters()"
+                >
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filter Pets by Type" style="margin-bottom: 0;">
+                <button type="button" class="filter-btn active" data-filter="all" onclick="setPetFilter('all')">All Pets (8)</button>
+                <button type="button" class="filter-btn" data-filter="dog" onclick="setPetFilter('dog')">🐶 Dogs</button>
+                <button type="button" class="filter-btn" data-filter="cat" onclick="setPetFilter('cat')">🐱 Cats</button>
+                <button type="button" class="filter-btn" data-filter="bird" onclick="setPetFilter('bird')">🐦 Birds</button>
+                <button type="button" class="filter-btn" data-filter="fish" onclick="setPetFilter('fish')">🐟 Fish</button>
+                <button type="button" class="filter-btn" data-filter="favorites" onclick="setPetFilter('favorites')">❤️ Saved (<span id="favCountBadge">0</span>)</button>
+            </div>
+        </div>
+
+        <!-- EMPTY SEARCH STATE -->
+        <div id="noPetsMessage" class="alert-success" style="background-color: var(--bg-soft); color: var(--primary-color); border-color: var(--border-color); margin-bottom: 24px;">
+            No pets matched your search. Try clicking "All Pets" to see everyone!
+        </div>
+
+        <!-- PET CARDS GRID -->
+        <div class="grid" id="petsGrid">
+
+            <!-- PET 1: MOCHI -->
+            <div class="card pet-card" data-category="cat" data-name="Mochi" data-info="calm gentle british shorthair window naps">
+                <button type="button" class="fav-btn" data-pet="Mochi" onclick="toggleFavorite('Mochi')" aria-label="Save Mochi to favorites" title="Save to favorites">🤍</button>
+                <img src="images/britishshorthair.png" alt="Mochi the British Shorthair Cat" class="card-image">
+                <span class="card-tag">Cat · 2 Years Old · ✅ Vaccinated</span>
+                <h3>Mochi</h3>
+                <p>Calm and cuddly British Shorthair who loves sunny window naps and gentle head scratches.</p>
+                <div class="card-footer" style="display: flex; gap: 10px;">
+                    <button type="button" class="btn btn-outline btn-sm" style="flex: 1;" onclick="openPetModal('Mochi', 'Cat · 2 Years Old', 'images/britishshorthair.png', 'Feather wand toys', 'Very calm and friendly', 'Great for quiet homes and families')">
+                        More Info
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" style="flex: 1;" onclick="selectPetForAdoption('Mochi the Cat')">
+                        Adopt Me
+                    </button>
+                </div>
+            </div>
+
+            <!-- PET 2: BISCUIT -->
+            <div class="card pet-card" data-category="dog" data-name="Biscuit" data-info="cheerful pomeranian playful ball kids">
+                <button type="button" class="fav-btn" data-pet="Biscuit" onclick="toggleFavorite('Biscuit')" aria-label="Save Biscuit to favorites" title="Save to favorites">🤍</button>
+                <img src="images/pomoranian.png" alt="Biscuit the Pomeranian Dog" class="card-image">
+                <span class="card-tag">Dog · 1 Year Old · ✅ Vaccinated</span>
+                <h3>Biscuit</h3>
+                <p>Cheerful Pomeranian fluffball who loves short jogs, squeaky balls, and meeting new friends.</p>
+                <div class="card-footer" style="display: flex; gap: 10px;">
+                    <button type="button" class="btn btn-outline btn-sm" style="flex: 1;" onclick="openPetModal('Biscuit', 'Dog · 1 Year Old', 'images/pomoranian.png', 'Squeaky yellow tennis ball', 'High energy and playful', 'Loves playing fetch with kids')">
+                        More Info
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" style="flex: 1;" onclick="selectPetForAdoption('Biscuit the Dog')">
+                        Adopt Me
+                    </button>
+                </div>
+            </div>
+
+            <!-- PET 3: LUNA -->
+            <div class="card pet-card" data-category="cat" data-name="Luna" data-info="affectionate ragdoll lap cat purrs">
+                <button type="button" class="fav-btn" data-pet="Luna" onclick="toggleFavorite('Luna')" aria-label="Save Luna to favorites" title="Save to favorites">🤍</button>
+                <img src="images/ragdoll.png" alt="Luna the Ragdoll Cat" class="card-image">
+                <span class="card-tag">Cat · 3 Years Old · ✅ Vaccinated</span>
+                <h3>Luna</h3>
+                <p>Soft, affectionate Ragdoll cat who follows you from room to room and purrs loudly on laps.</p>
+                <div class="card-footer" style="display: flex; gap: 10px;">
+                    <button type="button" class="btn btn-outline btn-sm" style="flex: 1;" onclick="openPetModal('Luna', 'Cat · 3 Years Old', 'images/ragdoll.png', 'Soft yarn mice', 'Gentle and affectionate', 'Loves cozy laps and afternoon cuddles')">
+                        More Info
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" style="flex: 1;" onclick="selectPetForAdoption('Luna the Cat')">
+                        Adopt Me
+                    </button>
+                </div>
+            </div>
+
+            <!-- PET 4: GOLDIE -->
+            <div class="card pet-card" data-category="dog" data-name="Goldie" data-info="friendly smart golden retriever kids ball">
+                <button type="button" class="fav-btn" data-pet="Goldie" onclick="toggleFavorite('Goldie')" aria-label="Save Goldie to favorites" title="Save to favorites">🤍</button>
+                <img src="images/goldenretriver.png" alt="Goldie the Golden Retriever Dog" class="card-image">
+                <span class="card-tag">Dog · 2 Years Old · ✅ Vaccinated</span>
+                <h3>Goldie</h3>
+                <p>Smart, sunny Golden Retriever who is super gentle with children and adores outdoor games.</p>
+                <div class="card-footer" style="display: flex; gap: 10px;">
+                    <button type="button" class="btn btn-outline btn-sm" style="flex: 1;" onclick="openPetModal('Goldie', 'Dog · 2 Years Old', 'images/goldenretriver.png', 'Rope tug toy &amp; tennis balls', 'Friendly and active', 'Wonderful family dog who knows Sit &amp; Paw')">
+                        More Info
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" style="flex: 1;" onclick="selectPetForAdoption('Goldie the Dog')">
+                        Adopt Me
+                    </button>
+                </div>
+            </div>
+
+            <!-- PET 5: COTTON -->
+            <div class="card pet-card" data-category="dog" data-name="Cotton" data-info="fluffy samoyed friendly smiling cloud">
+                <button type="button" class="fav-btn" data-pet="Cotton" onclick="toggleFavorite('Cotton')" aria-label="Save Cotton to favorites" title="Save to favorites">🤍</button>
+                <img src="images/samoyed.png" alt="Cotton the Samoyed Dog" class="card-image">
+                <span class="card-tag">Dog · 1 Year Old · ✅ Vaccinated</span>
+                <h3>Cotton</h3>
+                <p>Fluffy white Samoyed with a big smile! Loves cool mornings, long walks, and belly rubs.</p>
+                <div class="card-footer" style="display: flex; gap: 10px;">
+                    <button type="button" class="btn btn-outline btn-sm" style="flex: 1;" onclick="openPetModal('Cotton', 'Dog · 1 Year Old', 'images/samoyed.png', 'Plush duck toy', 'Happy and energetic', 'Gets along great with other friendly dogs')">
+                        More Info
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" style="flex: 1;" onclick="selectPetForAdoption('Cotton the Dog')">
+                        Adopt Me
+                    </button>
+                </div>
+            </div>
+
+            <!-- PET 6: ROSIE -->
+            <div class="card pet-card" data-category="bird" data-name="Rosie" data-info="pink cockatoo music dance whistling">
+                <button type="button" class="fav-btn" data-pet="Rosie" onclick="toggleFavorite('Rosie')" aria-label="Save Rosie to favorites" title="Save to favorites">🤍</button>
+                <img src="images/cockatoo.png" alt="Rosie the Galah Cockatoo" class="card-image">
+                <span class="card-tag">Bird · 4 Years Old · ✅ Vet Checked</span>
+                <h3>Rosie</h3>
+                <p>Sweet pink cockatoo who loves bobbing her head to cheerful music and whistling hello!</p>
+                <div class="card-footer" style="display: flex; gap: 10px;">
+                    <button type="button" class="btn btn-outline btn-sm" style="flex: 1;" onclick="openPetModal('Rosie', 'Bird · 4 Years Old', 'images/cockatoo.png', 'Wooden chew blocks &amp; bells', 'Musical and social', 'Needs a roomy cage and daily chat time')">
+                        More Info
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" style="flex: 1;" onclick="selectPetForAdoption('Rosie the Cockatoo')">
+                        Adopt Me
+                    </button>
+                </div>
+            </div>
+
+            <!-- PET 7: PIP -->
+            <div class="card pet-card" data-category="bird" data-name="Pip" data-info="bright budgie chirpy smart colorful">
+                <button type="button" class="fav-btn" data-pet="Pip" onclick="toggleFavorite('Pip')" aria-label="Save Pip to favorites" title="Save to favorites">🤍</button>
+                <img src="images/budgie.png" alt="Pip the Budgie Bird" class="card-image">
+                <span class="card-tag">Bird · 1 Year Old · ✅ Vet Checked</span>
+                <h3>Pip</h3>
+                <p>Cheerful little budgie who sings soft songs in the morning and loves hopping on wooden perches.</p>
+                <div class="card-footer" style="display: flex; gap: 10px;">
+                    <button type="button" class="btn btn-outline btn-sm" style="flex: 1;" onclick="openPetModal('Pip', 'Bird · 1 Year Old', 'images/budgie.png', 'Hanging cage mirror &amp; swing', 'Curious and gentle', 'Great starter bird for attentive young owners')">
+                        More Info
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" style="flex: 1;" onclick="selectPetForAdoption('Pip the Budgie')">
+                        Adopt Me
+                    </button>
+                </div>
+            </div>
+
+            <!-- PET 8: BUBBLES -->
+            <div class="card pet-card" data-category="fish" data-name="Bubbles" data-info="peaceful white betta fish quiet tank">
+                <button type="button" class="fav-btn" data-pet="Bubbles" onclick="toggleFavorite('Bubbles')" aria-label="Save Bubbles to favorites" title="Save to favorites">🤍</button>
+                <img src="images/whitebettafish.png" alt="Bubbles the White Betta Fish" class="card-image">
+                <span class="card-tag">Fish · 6 Months Old · ✅ Healthy</span>
+                <h3>Bubbles</h3>
+                <p>Graceful white betta fish who swims up to greet you whenever you come near the aquarium.</p>
+                <div class="card-footer" style="display: flex; gap: 10px;">
+                    <button type="button" class="btn btn-outline btn-sm" style="flex: 1;" onclick="openPetModal('Bubbles', 'Fish · 6 Months Old', 'images/whitebettafish.png', 'Floating moss balls &amp; leaf hammock', 'Peaceful and quiet', 'Needs a clean heated tank (no other male bettas)')">
+                        More Info
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" style="flex: 1;" onclick="selectPetForAdoption('Bubbles the Betta Fish')">
+                        Adopt Me
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ADOPTION REQUEST FORM -->
+        <section class="section" id="adoptionFormSection">
+            <div class="section-header">
+                <h2>Ready to Meet a Pet?</h2>
+                <p>Fill out this short form and our team will help arrange a friendly visit!</p>
+            </div>
+
+            <div class="form-box">
+                <form id="adoptionForm">
+                    <div class="form-group">
+                        <label for="adopterName">Your Full Name *</label>
+                        <input type="text" id="adopterName" class="form-control" placeholder="e.g. Alex Smith" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adopterContact">Parent/Guardian Phone or Email *</label>
+                        <input type="text" id="adopterContact" class="form-control" placeholder="e.g. 555-0199 or parent@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adoptPetName">Which Pet Would You Like to Meet? *</label>
+                        <select id="adoptPetName" class="form-control" required>
+                            <option value="">— Please choose a pet —</option>
+                            <option value="Mochi the Cat">Mochi (Cat)</option>
+                            <option value="Biscuit the Dog">Biscuit (Dog)</option>
+                            <option value="Luna the Cat">Luna (Cat)</option>
+                            <option value="Goldie the Dog">Goldie (Dog)</option>
+                            <option value="Cotton the Dog">Cotton (Dog)</option>
+                            <option value="Rosie the Cockatoo">Rosie (Bird)</option>
+                            <option value="Pip the Budgie">Pip (Bird)</option>
+                            <option value="Bubbles the Betta Fish">Bubbles (Fish)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adoptMessage">A Little About Your Home (Optional)</label>
+                        <textarea id="adoptMessage" class="form-control" rows="3" placeholder="Do you have a yard or other pets at home?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        Submit Adoption Request ✉️
+                    </button>
+
+                    <div id="adoptionSuccessMessage" class="alert-success" role="status"></div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PET DETAILS MODAL POPUP -->
+    <div id="petModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalPetName">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closePetModal()" aria-label="Close pet details">✕</button>
+            <img id="modalPetImg" src="images/britishshorthair.png" alt="" class="card-image" style="height: 220px; margin-bottom: 16px;">
+            <span id="modalPetTag" class="card-tag"></span>
+            <h2 id="modalPetName" style="margin-bottom: 10px;"></h2>
+            <ul class="bullet-list" style="margin-bottom: 20px;">
+                <li><strong>Favourite Toy:</strong> <span id="modalPetToy"></span></li>
+                <li><strong>Personality:</strong> <span id="modalPetMood"></span></li>
+                <li><strong>Best Home:</strong> <span id="modalPetHome"></span></li>
+            </ul>
+            <button type="button" id="modalAdoptBtn" class="btn btn-primary" style="width: 100%;">
+                Request to Meet This Pet 🐾
+            </button>
+        </div>
+    </div>
+
+    <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top">↑ Top</button>
+
+    <!-- ==========================================
+         SITE FOOTER
+         ========================================== -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-logo">🐾 Pet Care for Beginners</div>
+            <p>Simple and loving care for every companion animal.</p>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="care-guide.html">Care Guide</a>
+                <a href="adoption.html">Adopt a Pet</a>
+                <a href="shop.html">Pet Shop</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
