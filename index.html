@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the website fit nicely on phones, tablets, and computers -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Care | Home</title>
+    <!-- Link to our clean, beginner-friendly stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         1. SITE HEADER & NAVIGATION BAR
+         Always visible at the top — only 4 clear links!
+         ========================================== -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="index.html" class="site-logo">
+                <img src="images/FurNest_Logo.png" alt="FurNest Pet Care Logo">
+                <span>Pet Care</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main Navigation">
+                <ul>
+                    <li><a href="index.html" class="active">🏠 Home</a></li>
+                    <li><a href="care-guide.html">📖 Care Guide</a></li>
+                    <li><a href="adoption.html">🐶 Adopt a Pet</a></li>
+                    <li>
+                        <a href="shop.html">
+                            🛍️ Pet Shop
+                            <span class="nav-bag-count" id="navBagCount" aria-label="Items in shopping bag">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. HERO SECTION WITH PET PHOTO COLLAGE
+         Welcomes visitors and shows real pet friends.
+         ========================================== -->
+    <section class="hero">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <span class="badge">Happy Pets, Happy Homes</span>
+                <h1>Welcome to Pet Care!</h1>
+                <p>
+                    Pets are part of the family. Learn how to feed, play with, and look after dogs, cats, birds, and fish in easy steps.
+                </p>
+                <div class="hero-actions">
+                    <a href="care-guide.html" class="btn btn-primary">Read Care Tips 📖</a>
+                    <a href="adoption.html" class="btn btn-outline">Meet Pets to Adopt 🐶</a>
+                </div>
+            </div>
+
+            <!-- Interactive JavaScript Pet Slideshow -->
+            <div class="hero-slideshow" aria-label="Pet Photo Slideshow">
+                <div class="slide-frame">
+                    <img id="slideImage" src="images/goldenretriver.png" alt="Goldie the Golden Retriever dog">
+                    <button type="button" class="slide-arrow prev" onclick="changeSlide(-1)" aria-label="Previous pet photo">‹</button>
+                    <button type="button" class="slide-arrow next" onclick="changeSlide(1)" aria-label="Next pet photo">›</button>
+                </div>
+
+                <div class="slide-footer">
+                    <span id="slideCaption" class="slide-caption">🐶 Goldie · Golden Retriever</span>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div id="slideDots" class="slide-dots" aria-label="Choose a slide"></div>
+                        <button type="button" id="slidePlayBtn" class="slide-play-btn" onclick="toggleSlidePlay()">⏸ Pause</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. MAIN CONTENT
+         ========================================== -->
+    <main class="main-content container">
+
+        <!-- SECTION: WHAT WOULD YOU LIKE TO DO? -->
+        <section class="section">
+            <div class="section-header">
+                <h2>What Would You Like to Do?</h2>
+                <p>Choose any section below to explore our pet care library, meet adoptable pets, or pick up supplies.</p>
+            </div>
+
+            <div class="grid">
+                <!-- Card 1: Care Guide -->
+                <div class="card">
+                    <div class="card-icon">📖</div>
+                    <h3>Learn How to Care</h3>
+                    <p>
+                        Easy step-by-step advice for feeding, cleaning, and keeping pets safe every day.
+                    </p>
+                    <ul class="bullet-list">
+                        <li>Guides for dogs, cats, birds &amp; fish</li>
+                        <li>Interactive daily pet checklist</li>
+                        <li>Safe vs. unsafe foods list</li>
+                    </ul>
+                    <div class="card-footer">
+                        <a href="care-guide.html" class="btn btn-secondary" style="width: 100%;">Open Care Guides →</a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Adoption -->
+                <div class="card">
+                    <div class="card-icon">🏡</div>
+                    <h3>Adopt a Companion</h3>
+                    <p>
+                        Meet friendly animals waiting for a warm home. Every pet is health-checked and vaccinated.
+                    </p>
+                    <ul class="bullet-list">
+                        <li>Filter pets by type or search by name</li>
+                        <li>Save your favourite pets with ❤️</li>
+                        <li>Simple 1-minute adoption form</li>
+                    </ul>
+                    <div class="card-footer">
+                        <a href="adoption.html" class="btn btn-primary" style="width: 100%;">See Adoptable Pets →</a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Pet Shop -->
+                <div class="card">
+                    <div class="card-icon">🛍️</div>
+                    <h3>Shop Pet Supplies</h3>
+                    <p>
+                        Pick healthy food, chew toys, cages, and tank kits for your furry or feathered friends.
+                    </p>
+                    <ul class="bullet-list">
+                        <li>Filter supplies by pet type</li>
+                        <li>Add items and change quantities</li>
+                        <li>Instant on-screen order receipt</li>
+                    </ul>
+                    <div class="card-footer">
+                        <a href="shop.html" class="btn btn-secondary" style="width: 100%;">Visit Pet Shop →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: FUN PET FACT GENERATOR -->
+        <section class="section" style="padding-top: 8px;">
+            <div class="fun-fact-box">
+                <div style="font-size: 2rem;">💡</div>
+                <h2>Did You Know?</h2>
+                <p id="petFactDisplay" class="fun-fact-text">
+                    🐶 Dogs have a sense of time! They know when it is time for dinner or walks.
+                </p>
+                <button type="button" id="newFactBtn" class="btn btn-primary">
+                    Show Another Pet Fact! ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION: THREE GOLDEN RULES -->
+        <section class="section">
+            <div class="section-header">
+                <h2>Three Golden Rules of Pet Care</h2>
+                <p>Every happy pet depends on three simple habits from their human friend.</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">🍲</div>
+                    <h3>1. Healthy Food &amp; Water</h3>
+                    <p>
+                        Serve food made for your pet's species and age. Always keep a clean bowl of fresh water nearby.
+                    </p>
+                    <small style="color: var(--text-muted);"><em><strong>Nutrition</strong> means giving the body the right food to stay strong.</em></small>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🎾</div>
+                    <h3>2. Play &amp; Exercise</h3>
+                    <p>
+                        Dogs enjoy daily walks, cats chase feather toys, and birds love wooden perches and bells.
+                    </p>
+                    <small style="color: var(--text-muted);"><em><strong>Enrichment</strong> means fun games that keep your pet's mind active.</em></small>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🩺</div>
+                    <h3>3. Kindness &amp; Vet Visits</h3>
+                    <p>
+                        Speak gently, be patient, and visit a <strong>veterinarian</strong> once a year for a health check.
+                    </p>
+                    <small style="color: var(--text-muted);"><em>A <strong>veterinarian</strong> (vet) is an animal doctor.</em></small>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Back to Top Button -->
+    <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top">↑ Top</button>
+
+    <!-- ==========================================
+         4. SITE FOOTER
+         ========================================== -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-logo">🐾 Pet Care for Beginners</div>
+            <p>Simple and loving care for every companion animal.</p>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="care-guide.html">Care Guide</a>
+                <a href="adoption.html">Adopt a Pet</a>
+                <a href="shop.html">Pet Shop</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Link to our beginner JavaScript file -->
+    <script src="js/main.js"></script>
+</body>
+</html>
