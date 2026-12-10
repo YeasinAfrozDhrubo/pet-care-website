@@ -1,6 +1,6 @@
 # 🐾 Pet Care Website (Simplified & Updated Version)
 
-A clean, colourful, interactive Pet Care website designed for Class 8 students (ages 13–14).
+A clean, colourful, interactive Pet Care website for commercial use
 
 ---
 
