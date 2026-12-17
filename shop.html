@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Care | Pet Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         SITE HEADER & NAVIGATION BAR
+         ========================================== -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="index.html" class="site-logo">
+                <img src="images/FurNest_Logo.png" alt="FurNest Pet Care Logo">
+                <span>Pet Care</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main Navigation">
+                <ul>
+                    <li><a href="index.html">🏠 Home</a></li>
+                    <li><a href="care-guide.html">📖 Care Guide</a></li>
+                    <li><a href="adoption.html">🐶 Adopt a Pet</a></li>
+                    <li>
+                        <a href="shop.html" class="active">
+                            🛍️ Pet Shop
+                            <span class="nav-bag-count" id="navBagCount" aria-label="Items in shopping bag">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         PAGE BANNER
+         ========================================== -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">Essential Supplies</span>
+            <h1>Pet Shop &amp; Supplies</h1>
+            <p>
+                Healthy food, safe toys, and comfy homes for your pets. Filter by animal, add items to your bag, and see your instant receipt!
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         MAIN CONTENT: FILTERS, PRODUCTS & BAG
+         ========================================== -->
+    <main class="main-content container">
+
+        <!-- ALERT BANNER WHEN AN ITEM IS ADDED -->
+        <div id="shopAlert" class="alert-success" style="margin-bottom: 24px;" role="status"></div>
+
+        <!-- CATEGORY FILTER BUTTONS -->
+        <div class="filter-bar" role="group" aria-label="Filter Shop Items">
+            <button type="button" class="filter-btn active" data-shop-filter="all" onclick="filterShop('all')">All Items (6)</button>
+            <button type="button" class="filter-btn" data-shop-filter="dog" onclick="filterShop('dog')">🐶 Dogs</button>
+            <button type="button" class="filter-btn" data-shop-filter="cat" onclick="filterShop('cat')">🐱 Cats</button>
+            <button type="button" class="filter-btn" data-shop-filter="bird" onclick="filterShop('bird')">🐦 Birds</button>
+            <button type="button" class="filter-btn" data-shop-filter="fish" onclick="filterShop('fish')">🐟 Fish</button>
+        </div>
+
+        <!-- PRODUCTS GRID -->
+        <section class="section" style="padding-top: 0;">
+            <div class="grid">
+
+                <!-- PRODUCT 1 -->
+                <div class="card shop-card" data-shop-category="dog">
+                    <img src="images/premium-dog-food.png" alt="Premium Dog Food Bag" class="card-image product-img">
+                    <span class="card-tag">For Dogs</span>
+                    <h3>Premium Dog Food</h3>
+                    <p>Balanced kibble packed with vitamins and protein for dogs of all sizes.</p>
+                    <div class="card-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        <span style="font-size: 1.35rem; font-weight: 800; color: var(--primary-color);">$24.99</span>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="addToCart('Premium Dog Food', 24.99)">
+                            Add to Bag 🛍️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PRODUCT 2 -->
+                <div class="card shop-card" data-shop-category="cat">
+                    <img src="images/odor-free-cat-litter.png" alt="Odor-Free Cat Litter Box" class="card-image product-img">
+                    <span class="card-tag">For Cats</span>
+                    <h3>Odor-Free Cat Litter</h3>
+                    <p>Natural clumping litter that keeps your home fresh and cleans up in seconds.</p>
+                    <div class="card-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        <span style="font-size: 1.35rem; font-weight: 800; color: var(--primary-color);">$14.50</span>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="addToCart('Odor-Free Cat Litter', 14.50)">
+                            Add to Bag 🛍️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PRODUCT 3 -->
+                <div class="card shop-card" data-shop-category="dog">
+                    <img src="images/durable-chew-toy.png" alt="Durable Rubber Chew Toy" class="card-image product-img">
+                    <span class="card-tag">For Dogs</span>
+                    <h3>Durable Chew Toy</h3>
+                    <p>Tough natural rubber toy designed for hours of safe chewing and fetch play.</p>
+                    <div class="card-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        <span style="font-size: 1.35rem; font-weight: 800; color: var(--primary-color);">$9.99</span>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="addToCart('Durable Chew Toy', 9.99)">
+                            Add to Bag 🛍️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PRODUCT 4 -->
+                <div class="card shop-card" data-shop-category="fish">
+                    <img src="images/aquarium-starter-kit.png" alt="Aquarium Starter Kit with Tank and Filter" class="card-image product-img">
+                    <span class="card-tag">For Fish</span>
+                    <h3>Aquarium Starter Kit</h3>
+                    <p>Includes a clear glass tank, quiet water filter, and starter water conditioner.</p>
+                    <div class="card-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        <span style="font-size: 1.35rem; font-weight: 800; color: var(--primary-color);">$39.99</span>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="addToCart('Aquarium Starter Kit', 39.99)">
+                            Add to Bag 🛍️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PRODUCT 5 -->
+                <div class="card shop-card" data-shop-category="bird">
+                    <img src="images/spacious-bird-cage.png" alt="Spacious Bird Cage with Perches" class="card-image product-img">
+                    <span class="card-tag">For Birds</span>
+                    <h3>Spacious Bird Cage</h3>
+                    <p>Comfortable metal cage with 2 natural wooden perches and safe food cups.</p>
+                    <div class="card-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        <span style="font-size: 1.35rem; font-weight: 800; color: var(--primary-color);">$54.99</span>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="addToCart('Spacious Bird Cage', 54.99)">
+                            Add to Bag 🛍️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PRODUCT 6 -->
+                <div class="card shop-card" data-shop-category="dog">
+                    <img src="images/adjustable-leash-set.png" alt="Adjustable Dog Leash Set" class="card-image product-img">
+                    <span class="card-tag">For Dogs</span>
+                    <h3>Adjustable Leash Set</h3>
+                    <p>Strong nylon leash with a soft padded handle so daily walks feel comfortable.</p>
+                    <div class="card-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        <span style="font-size: 1.35rem; font-weight: 800; color: var(--primary-color);">$17.99</span>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="addToCart('Adjustable Leash Set', 17.99)">
+                            Add to Bag 🛍️
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PERSISTENT SHOPPING BAG SECTION -->
+        <section class="section" id="shoppingBagSection">
+            <div class="cart-box">
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--border-color); padding-bottom: 14px;">
+                    <h2 style="margin: 0;">🛍️ Your Shopping Bag (<span id="cartCount">0</span>)</h2>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="clearCart()">Clear Bag</button>
+                </div>
+
+                <!-- Items added to the bag appear here -->
+                <ul id="cartList" class="cart-items-list"></ul>
+
+                <div class="cart-total-row">
+                    <span>Order Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+
+                <!-- Simple Customer Name for the Practice Order Receipt -->
+                <div class="form-group">
+                    <label for="buyerName">Your Name for the Order Receipt</label>
+                    <input type="text" id="buyerName" class="form-control" placeholder="e.g. Alex Smith">
+                </div>
+
+                <button type="button" class="btn btn-primary" style="width: 100%; font-size: 1.15rem;" onclick="checkoutOrder()">
+                    Place Practice Order 🎉
+                </button>
+
+                <!-- Friendly Receipt shown after placing order -->
+                <div id="orderReceipt" class="receipt-box" role="status"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top">↑ Top</button>
+
+    <!-- ==========================================
+         SITE FOOTER
+         ========================================== -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-logo">🐾 Pet Care for Beginners</div>
+            <p>Simple and loving care for every companion animal.</p>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="care-guide.html">Care Guide</a>
+                <a href="adoption.html">Adopt a Pet</a>
+                <a href="shop.html">Pet Shop</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
