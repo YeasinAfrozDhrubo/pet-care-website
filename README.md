@@ -1,6 +1,6 @@
 # 🐾 Pet Care Website (Simplified & Updated Version)
 
-A clean, colourful, interactive Pet Care website for commercial use.
+A clean, colourful, interactive Pet Care website for commercial use
 
 ---
 
